@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: taskflow
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: taskflow-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_EMAIL
+        value: demo@example.test
+      - key: DEMO_PASSWORD
+        value: taskflow-demo-2026

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Taskflow — make room for what matters</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell" aria-live="polite">
+      <section id="auth-view" class="auth-layout">
+        <div class="auth-intro">
+          <a class="brand" href="/" aria-label="Taskflow home"><span class="brand-mark">t</span>taskflow</a>
+          <div class="intro-copy">
+            <span class="eyebrow">A LITTLE MORE FOCUS</span>
+            <h1>Make room for<br>what <em>matters.</em></h1>
+            <p>Your plans, all in one calm place. Start small, keep moving.</p>
+            <div class="preview-card" aria-hidden="true">
+              <span class="preview-label">TODAY'S FOCUS</span>
+              <div class="preview-task"><span class="preview-check checked">✓</span><span class="completed">Pick up a little momentum</span></div>
+              <div class="preview-task"><span class="preview-check"></span><span>Make time for the important things</span></div>
+              <div class="preview-progress"><span></span></div>
+              <small>1 of 3 things done <b>·</b> nice work</small>
+            </div>
+          </div>
+          <span class="auth-footer">A softer way to get things done.</span>
+        </div>
+        <div class="auth-panel">
+          <form id="auth-form" class="auth-card">
+            <div class="mobile-brand"><a class="brand" href="/"><span class="brand-mark">t</span>taskflow</a></div>
+            <span id="auth-eyebrow" class="eyebrow">WELCOME BACK</span>
+            <h2 id="auth-title">Sign in to your space</h2>
+            <p id="auth-subtitle" class="muted">Pick up right where you left off.</p>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required maxlength="128">
+            <p id="password-hint" class="field-hint" hidden>Use at least 8 characters.</p>
+            <p id="auth-error" class="error-message" role="alert" hidden></p>
+            <button id="auth-submit" class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            <p class="auth-switch"><span id="switch-copy">New to Taskflow?</span> <button id="switch-mode" class="text-button" type="button">Create an account</button></p>
+            <p class="privacy-note"><span aria-hidden="true">▣</span> Your lists are private and just for you.</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="workspace-view" class="workspace" hidden>
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <a class="brand" href="/" aria-label="Taskflow home"><span class="brand-mark">t</span>taskflow</a>
+            <div class="sidebar-heading"><span class="eyebrow">YOUR SPACE</span><button id="add-list-open" class="icon-button add-list-top" type="button" aria-label="Create a list">+</button></div>
+            <nav id="list-nav" class="list-nav" aria-label="Your lists"></nav>
+          </div>
+          <div class="sidebar-bottom">
+            <div class="profile-avatar" aria-hidden="true">Y</div>
+            <div class="profile-details"><strong id="profile-email"></strong><span>Personal space</span></div>
+            <button id="logout" class="icon-button logout-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
+          </div>
+        </aside>
+        <section class="main-content">
+          <header class="topbar"><span class="today-label" id="today-label"></span><button id="mobile-logout" class="text-button mobile-logout" type="button">Sign out</button></header>
+          <div id="list-content" class="list-content"></div>
+          <footer class="workspace-footer"><span>One thing at a time.</span><span class="footer-sparkle">✳</span></footer>
+        </section>
+      </section>
+    </main>
+    <dialog id="list-dialog" class="list-dialog">
+      <form id="list-form" method="dialog">
+        <button id="close-dialog" class="dialog-close" type="button" aria-label="Close">×</button>
+        <span class="eyebrow">MAKE A LITTLE SPACE</span>
+        <h2 id="dialog-title">Create a list</h2>
+        <p class="muted">Give this list a name you'll recognize.</p>
+        <label for="list-name">List name</label>
+        <input id="list-name" maxlength="80" placeholder="e.g. Weekend plans" required>
+        <p id="list-error" class="error-message" role="alert" hidden></p>
+        <div class="dialog-actions"><button id="cancel-dialog" class="button button-quiet" type="button">Cancel</button><button id="save-list" class="button button-primary" type="submit">Create list</button></div>
+      </form>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
